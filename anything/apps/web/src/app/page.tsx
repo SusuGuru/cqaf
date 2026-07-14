@@ -70,32 +70,38 @@ export default function HomePage() {
     },
 
 
-    onSuccess: (session) => {
+   onSuccess: (session) => {
 
-      console.log(
-        'CQAF Session Created:',
-        session
-      );
-
-
-      localStorage.setItem(
-        'cqaf_session',
-        JSON.stringify(session)
-      );
+  console.log(
+    'CQAF Session Created:',
+    session
+  );
 
 
-      setAssignedMode(session.mode);
+  localStorage.setItem(
+    'cqaf_session',
+    JSON.stringify(session)
+  );
 
 
-      setTimeout(() => {
+  localStorage.setItem(
+    'cqaf_session_id',
+    String(session.id)
+  );
 
-        router.push(
-          `/experiment?session=${session.id}`
-        );
 
-      }, 1500);
+  localStorage.setItem(
+    'cqaf_group',
+    session.mode
+  );
 
-    },
+
+  setAssignedMode(session.mode);
+
+
+ router.push('/experiment');
+
+},
 
   });
 
@@ -493,8 +499,8 @@ export default function HomePage() {
             variant="ghost"
 
             onClick={() =>
-              router.push('/analytics')
-            }
+  router.push('/results')
+}
 
 
             className="
